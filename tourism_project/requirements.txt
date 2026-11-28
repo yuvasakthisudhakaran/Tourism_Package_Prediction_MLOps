@@ -1,0 +1,14 @@
+
+# Data manipulation
+pandas==2.2.3
+numpy==2.4.6
+
+# Machine learning
+scikit-learn==1.6.1
+xgboost==2.1.4
+
+# Experiment tracking
+mlflow==3.0.1
+
+# Model serialization
+joblib==1.6.0
