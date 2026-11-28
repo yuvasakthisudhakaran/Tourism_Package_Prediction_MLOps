@@ -123,17 +123,34 @@ jobs:
 
       - name: Verify Model Artifacts
         run: |
+          echo "Verifying trained model artifacts..."
+
           test -f tourism_project/deployment/best_tourism_model.pkl
           test -f tourism_project/deployment/model_comparison.csv
 
+          echo "Both model artifacts verified successfully."
+
+      # --------------------------------------------------------
+      # COMMIT TRAINED MODEL TO GITHUB
+      # --------------------------------------------------------
       - name: Commit Trained Model
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+          # Stage trained model and comparison results
           git add tourism_project/deployment/best_tourism_model.pkl
           git add tourism_project/deployment/model_comparison.csv
 
-          git commit -m "Add trained tourism prediction model [skip ci]" || echo "No changes to commit"
+          # Commit only if model artifacts have changed
+          if git diff --cached --quiet; then
+            echo "No model changes to commit."
+          else
+            git commit -m "Update trained tourism prediction model [skip ci]"
 
-          git push
+            # Synchronize with latest remote changes
+            git pull --rebase origin main
+
+            # Push updated model artifacts
+            git push origin HEAD:main
+          fi
