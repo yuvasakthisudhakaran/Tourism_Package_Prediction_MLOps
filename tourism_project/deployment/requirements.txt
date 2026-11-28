@@ -1,0 +1,12 @@
+
+# Streamlit application framework
+streamlit>=1.40,<2
+
+# Data processing
+pandas==2.2.3
+numpy==2.4.6
+
+# Machine learning and model loading
+scikit-learn==1.6.1
+xgboost==2.1.4
+joblib==1.6.0
